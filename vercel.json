@@ -9,15 +9,24 @@
   },
   "routes": [
     {
-      "src": "/index\\.php",
-      "dest": "/api/index.php"
+      "src": "/css/(.*)",
+      "dest": "/css/$1"
     },
     {
-      "src": "/\\.htaccess",
-      "status": 404
+      "src": "/js/(.*)",
+      "dest": "/js/$1"
     },
     {
-      "handle": "filesystem"
+      "src": "/images/(.*)",
+      "dest": "/images/$1"
+    },
+    {
+      "src": "/favicon\\.ico",
+      "dest": "/favicon.ico"
+    },
+    {
+      "src": "/robots\\.txt",
+      "dest": "/robots.txt"
     },
     {
       "src": "/(.*)",
