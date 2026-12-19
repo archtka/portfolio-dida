@@ -1,13 +1,3 @@
----
-title: Nabila Tajdida Portfolio
-emoji: 🚀
-colorFrom: purple
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Nabila Tajdida — Web & UI/UX Developer Portfolio (Laravel 13)
 
 Website portofolio pribadi **Nabila Tajdida** (Mahasiswa D4 Teknik Informatika PENS) yang dibangun menggunakan **PHP 8.3+ / Laravel 13**, **SQLite / MySQL**, **Blade Templates**, **Custom Dark-Mode CSS**, dan **Vanilla JavaScript**.
@@ -101,12 +91,13 @@ php artisan test
 
 ---
 
-## Deploy Gratis ke Hugging Face Spaces (Docker)
+## Deploy Gratis ke Vercel (PHP 8.3 Serverless)
 
-Proyek ini sudah dikonfigurasi untuk berjalan langsung di **Hugging Face Spaces (Free CPU, tanpa kartu kredit)** serta otomatis tersinkronisasi dari GitHub melalui `.github/workflows/deploy-hf.yml`:
+Proyek ini sudah dilengkapi `api/index.php`, `vercel.json` (`vercel-php@0.7.4`), dan `.vercelignore` untuk deploy gratis tanpa kartu kredit di **Vercel**:
 
-1. Buat **New Space** di [huggingface.co/new-space](https://huggingface.co/new-space) dengan **SDK: Docker** (Blank, Public, Free).
-2. Buat **Access Token (Write)** di Hugging Face, lalu simpan di GitHub Repository **Settings → Secrets and variables → Actions** sebagai secret `HF_TOKEN` (dan optional variable `HF_SPACE` seperti `username/nama-space`).
-3. Setiap kali `git push` ke branch `main`, GitHub Actions otomatis men-deploy ulang Space Anda.
+1. Buka [vercel.com/new](https://vercel.com/new), login dengan GitHub, lalu **Import** repository ini.
+2. Tambahkan Environment Variable di Vercel:
+   - `APP_KEY` → hasil dari `php artisan key:generate --show`
+3. Klik **Deploy** — Vercel otomatis membangun dependensi Composer, menyajikan aset `public/` via CDN, dan memperbarui web setiap kali ada `git push` ke `main`.
 
-*(Konfigurasi `render.yaml` juga tetap tersedia jika ingin deploy ke Render.com.)*
+*(File `Dockerfile` & `render.yaml` juga tetap tersedia jika suatu saat ingin deploy menggunakan Docker container.)*
