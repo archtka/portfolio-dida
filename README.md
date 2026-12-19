@@ -1,18 +1,22 @@
-# Nabila Tajdida — Web & UI/UX Developer Portfolio (Laravel)
+# Nabila Tajdida — Web & UI/UX Developer Portfolio (Laravel 13)
 
-Website portofolio pribadi **Nabila Tajdida** (Mahasiswa D4 Teknik Informatika PENS) yang dibangun menggunakan **PHP / Laravel**, **SQLite / MySQL**, **Blade Templates**, **Responsive Dark-Mode CSS**, dan **Vanilla JavaScript**.
+Website portofolio pribadi **Nabila Tajdida** (Mahasiswa D4 Teknik Informatika PENS) yang dibangun menggunakan **PHP 8.3+ / Laravel 13**, **SQLite / MySQL**, **Blade Templates**, **Custom Dark-Mode CSS**, dan **Vanilla JavaScript**.
 
 ---
 
-## Konsep Desain & Arsitektur
+## Arsitektur & Fitur Utama
 
-- **Hero Lanyard Interaktif:** Kartu ID Lanyard yang dapat bereaksi terhadap gerakan dan tarikan kursor pada tema *dark obsidian* dengan *purple glow*.
-- **Horizontal Deck (Gaya Selv) + Navigasi Bawah:** Bagian utama bergeser secara horizontal (kiri–kanan) melalui *bottom navigation dock* atau swipe, memuat 4 bagian utama:
-  1. **Tentang & Pendidikan** (D4 Teknik Informatika PENS, IPK 3.64)
-  2. **Proyek** (9 proyek dari database + filter kategori + halaman detail `/projects/{slug}`)
-  3. **Pengalaman Organisasi & Kepanitiaan** (Pemandu LKMM PENS, Teman Lestari, Dies Natalis PENS, IT-COMP, Suksesi HIMIT)
-  4. **Keahlian & Form Kontak** (pesan tersimpan ke database `contact_messages` dengan validasi `ContactRequest`)
-- **Footer Interaktif (Gaya Nuria):** Area penutup dengan logo-logo teknologi dan media sosial yang melayang dan bereaksi terhadap gerakan kursor.
+- **Lanyard Hero Interaktif (`/`):** Kartu ID Lanyard 3D berbasis Canvas & fisika ayunan pada latar *dark obsidian* dengan *purple glow*.
+- **Horizontal Glass Strip (Gaya Selv) + Bottom Navigation Dock:** Menampilkan ringkasan **About**, **Projects** (*3-card fanned deck* interaktif), **Experience** (*pill accordions*), dan **Contact**.
+- **Closing Interaktif (Gaya Nuria):** Bagian penutup dengan stiker logo teknologi (*Laravel, React, Figma, Next.js, TypeScript, Flutter*) yang bereaksi terhadap kursor.
+- **Halaman Khusus Multi-Route:**
+  - `/` — Beranda (*Lanyard Hero + Selv Strip + Nuria Closing*)
+  - `/about` — Profil, Pendidikan (PENS), dan keahlian (*Backend, Frontend & Mobile, Design & QA*)
+  - `/projects` & `/projects/{slug}` — Daftar 9 proyek dari database lengkap dengan filter kategori dan halaman detail
+  - `/experience` — Pengalaman organisasi & kepanitiaan dari database
+  - `/contact` — Form kontak dengan validasi `ContactRequest`, proteksi *rate limiting* (`throttle:10,1`), dan penyimpanan ke tabel `contact_messages`
+  - `/up` — Health check endpoint untuk cloud deployment
+- **Konfigurasi Terpusat:** Data profil, tautan sosial, pendidikan, dan daftar keahlian dikelola terpusat di `config/portfolio.php`.
 
 ---
 
@@ -54,9 +58,9 @@ erDiagram
 
 ---
 
-## Cara Menjalankan Secara Lokal
+## Menjalankan Secara Lokal
 
-1. Masuk ke folder proyek & instal dependensi:
+1. Instal dependensi PHP:
    ```bash
    composer install
    ```
@@ -65,8 +69,8 @@ erDiagram
    cp .env.example .env
    php artisan key:generate
    ```
-   *(Secara default siap langsung jalan memakai SQLite, atau aktifkan konfigurasi `DB_CONNECTION=mysql` di `.env` jika ingin memakai MySQL.)*
-3. Jalankan migrasi dan isi seluruh data proyek & pengalaman secara otomatis:
+   *(Default siap langsung jalan memakai SQLite. Aktifkan konfigurasi `DB_CONNECTION=mysql` di `.env` jika ingin menggunakan MySQL.)*
+3. Jalankan migrasi dan isi data proyek & pengalaman:
    ```bash
    php artisan migrate:fresh --seed
    ```
@@ -78,8 +82,22 @@ erDiagram
 
 ---
 
-## Menjalankan Automated Test (PHPUnit)
+## Automated Testing & Code Style
 
 ```bash
 php artisan test
+./vendor/bin/pint --test
 ```
+
+---
+
+## Deploy ke Render.com (Docker)
+
+Proyek ini sudah dilengkapi `Dockerfile`, `docker/entrypoint.sh`, dan `render.yaml` (*Blueprint*) untuk deploy otomatis ke **Render.com (Free Tier)**:
+
+1. Push repository ke GitHub.
+2. Di dashboard Render, pilih **New → Blueprint** (atau **New → Web Service** dengan runtime **Docker**) lalu pilih repository ini.
+3. Isi Environment Variable yang diminta:
+   - `APP_KEY` → hasil dari `php artisan key:generate --show`
+   - `APP_URL` → URL publik dari Render (contoh: `https://portfolio-nabila-tajdida.onrender.com`)
+4. Render akan otomatis membangun container PHP 8.3 + Apache, menjalankan `migrate --force` & `db:seed --force`, dan menayangkan aplikasi via HTTPS.
