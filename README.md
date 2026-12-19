@@ -1,3 +1,13 @@
+---
+title: Nabila Tajdida Portfolio
+emoji: 🚀
+colorFrom: purple
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Nabila Tajdida — Web & UI/UX Developer Portfolio (Laravel 13)
 
 Website portofolio pribadi **Nabila Tajdida** (Mahasiswa D4 Teknik Informatika PENS) yang dibangun menggunakan **PHP 8.3+ / Laravel 13**, **SQLite / MySQL**, **Blade Templates**, **Custom Dark-Mode CSS**, dan **Vanilla JavaScript**.
@@ -91,13 +101,12 @@ php artisan test
 
 ---
 
-## Deploy ke Render.com (Docker)
+## Deploy Gratis ke Hugging Face Spaces (Docker)
 
-Proyek ini sudah dilengkapi `Dockerfile`, `docker/entrypoint.sh`, dan `render.yaml` (*Blueprint*) untuk deploy otomatis ke **Render.com (Free Tier)**:
+Proyek ini sudah dikonfigurasi untuk berjalan langsung di **Hugging Face Spaces (Free CPU, tanpa kartu kredit)** serta otomatis tersinkronisasi dari GitHub melalui `.github/workflows/deploy-hf.yml`:
 
-1. Push repository ke GitHub.
-2. Di dashboard Render, pilih **New → Blueprint** (atau **New → Web Service** dengan runtime **Docker**) lalu pilih repository ini.
-3. Isi Environment Variable yang diminta:
-   - `APP_KEY` → hasil dari `php artisan key:generate --show`
-   - `APP_URL` → URL publik dari Render (contoh: `https://portfolio-nabila-tajdida.onrender.com`)
-4. Render akan otomatis membangun container PHP 8.3 + Apache, menjalankan `migrate --force` & `db:seed --force`, dan menayangkan aplikasi via HTTPS.
+1. Buat **New Space** di [huggingface.co/new-space](https://huggingface.co/new-space) dengan **SDK: Docker** (Blank, Public, Free).
+2. Buat **Access Token (Write)** di Hugging Face, lalu simpan di GitHub Repository **Settings → Secrets and variables → Actions** sebagai secret `HF_TOKEN` (dan optional variable `HF_SPACE` seperti `username/nama-space`).
+3. Setiap kali `git push` ke branch `main`, GitHub Actions otomatis men-deploy ulang Space Anda.
+
+*(Konfigurasi `render.yaml` juga tetap tersedia jika ingin deploy ke Render.com.)*
