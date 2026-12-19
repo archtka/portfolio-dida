@@ -1,395 +1,293 @@
 @extends('master')
 
-@section('title', 'Nabila Tajdida — Portfolio (Laravel, Next.js, UI/UX)')
+@section('title', 'Nabila Tajdida — Portfolio')
 
 @section('content')
-    {{-- ============================================================
-         BAGIAN 1: HERO LANYARD (Vertikal, tidak ikut geser kanan-kiri)
-         ============================================================ --}}
-    <section id="hero" class="hero-lanyard-section">
-        <div class="hero-grid">
-            <div class="hero-intro">
-                <div class="status-bubble">
-                    <span class="pulse-dot"></span>
-                    <span>Terbuka untuk Magang Web &amp; UI/UX</span>
+    {{-- =====================================================================
+         SECTION 1: LANYARD PORTFOLIO HERO (Ultra-Minimal)
+         ===================================================================== --}}
+    <header id="hero" class="lanyard-hero">
+        {{-- Subtle Backlit Portrait Blending Seamlessly into Shared Atmosphere --}}
+        <div class="lanyard-portrait-veil" aria-hidden="true">
+            <img src="{{ asset('images/avatar-formal.jpg') }}" alt="" class="lanyard-hero-portrait">
+        </div>
+
+        {{-- Interactive 3D Physics Hanging Lanyard Canvas --}}
+        <canvas
+            id="lanyardCanvas"
+            class="lanyard-canvas"
+            data-avatar="{{ asset('images/avatar-lanyard.jpg') }}"
+            role="img"
+            aria-label="Interactive 3D lanyard badge for Nabila Tajdida"
+        ></canvas>
+
+        <div class="lanyard-hero-inner">
+            {{-- Top-Left: Clean Avatar Only --}}
+            <div class="lanyard-top-bar">
+                <a href="{{ route('home') }}" class="lanyard-avatar-only" aria-label="Home">
+                    <img src="{{ asset('images/avatar-lanyard.jpg') }}" alt="Nabila Tajdida">
+                </a>
+            </div>
+
+            {{-- Middle Split: Left Location Only / Center Clear for Lanyard / Right Minimal Bio Only --}}
+            <div class="lanyard-mid-row">
+                <div class="lanyard-location-badge">
+                    <span class="location-globe-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9Z"/>
+                        </svg>
+                    </span>
+                    <div class="location-text-box">
+                        <span>BASED IN SURABAYA,</span>
+                        <span class="location-sub">WORKING GLOBALLY</span>
+                    </div>
                 </div>
 
-                <h1 class="hero-title">
-                    Halo, saya <span class="purple-gradient-text">Nabila Tajdida</span>
-                </h1>
+                <p class="lanyard-bio-copy">
+                    {{ config('portfolio.bio_short') }}
+                </p>
+            </div>
+        </div>
 
-                <p class="hero-subtitle">
-                    Mahasiswa Sarjana Terapan (D4) Teknik Informatika <strong>PENS</strong> dengan minat pada
-                    <strong>Fullstack Web Development</strong> (PHP/Laravel, React, Next.js, MySQL) dan
-                    <strong>UI/UX Design</strong>. Mengubah ide kompleks menjadi produk digital yang rapi,
-                    responsif, dan siap produksi.
+        {{-- Full-Bleed Edge-to-Edge League Gothic Wordmark --}}
+        <h1 class="lanyard-wordmark" aria-label="Nabila Tajdida">
+            <span class="wordmark-white">NABILA</span>
+            <span class="wordmark-violet">TAJDIDA</span>
+        </h1>
+    </header>
+
+    {{-- =====================================================================
+         SECTION 2: SELV HOME STRIP (Full-Bleed Horizontal Equal-Height Glass Cards)
+         ===================================================================== --}}
+    <section id="selv-home" class="selv-home-section" aria-label="Portfolio overview">
+        <div class="selv-horizontal-strip" id="selvStrip">
+
+            {{-- CARD 0: PROFILE -> Opens /about --}}
+            <article class="selv-glass selv-home-card card-profile" data-card-index="0">
+                <span class="selv-card-role">{{ config('portfolio.role') }}</span>
+                <div class="selv-avatar-box">
+                    <img src="{{ asset('images/avatar-formal.jpg') }}" alt="{{ config('portfolio.name') }}">
+                </div>
+                <h2 class="selv-home-name">{{ config('portfolio.name') }}</h2>
+                <p class="selv-home-sub">{{ config('portfolio.location') }}</p>
+                <a href="{{ route('about') }}" class="selv-btn-glass">About Me</a>
+            </article>
+
+            {{-- CARD 1: PROJECTS (Minimal Editorial 3-Card Fanned Deck) -> Opens /projects --}}
+            <article class="selv-glass selv-home-card card-projects" data-card-index="1">
+                <h2 class="selv-card-heading">Projects</h2>
+
+                <div class="fanned-deck-stage" id="fannedDeck" role="region" aria-label="Featured projects deck">
+                    @foreach ($featuredProjects as $idx => $featured)
+                        @php
+                            $posClass = $idx === 0 ? 'is-center' : ($idx === 1 ? 'is-right' : 'is-left');
+                        @endphp
+                        <div
+                            class="fanned-card {{ $posClass }} tone-{{ $idx }}"
+                            data-deck-index="{{ $idx }}"
+                            data-detail-url="{{ route('projects.show', $featured->slug) }}"
+                            role="button"
+                            tabindex="0"
+                            aria-label="{{ $featured->title }}"
+                        >
+                            <div class="fanned-card-top">
+                                <span class="fanned-cat">{{ $featured->category }}</span>
+                                <span class="fanned-year">{{ $featured->period }}</span>
+                            </div>
+                            <div class="fanned-card-bottom">
+                                <h3>{{ $featured->title }}</h3>
+                                <span class="fanned-role">{{ $featured->role }}</span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <a href="{{ route('projects.index') }}" class="selv-btn-glass">View Portfolio</a>
+            </article>
+
+            {{-- CARD 2: EXPERIENCE (Minimal Selv Pill Accordions) -> Opens /experience --}}
+            <article class="selv-glass selv-home-card card-experience" data-card-index="2">
+                <h2 class="selv-card-heading">Experience</h2>
+
+                <div class="selv-mini-accordions">
+                    @foreach ($previewExperiences as $idx => $exp)
+                        <div class="selv-pill-accordion {{ $idx === 0 ? 'is-open' : '' }}">
+                            <button
+                                type="button"
+                                class="selv-accordion-trigger"
+                                aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+                            >
+                                <span class="acc-title">{{ $exp->organization }}</span>
+                                <span class="acc-plus" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="selv-accordion-panel">
+                                <div class="selv-accordion-inner">
+                                    <p class="acc-meta">{{ $exp->title }} &middot; {{ $exp->period }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <a href="{{ route('experience') }}" class="selv-btn-glass">View Experience</a>
+            </article>
+
+            {{-- CARD 3: CONTACT & SKILLS -> Opens /contact --}}
+            <article class="selv-glass selv-home-card card-contact" data-card-index="3">
+                <h2 class="selv-card-heading">Contact</h2>
+
+                <p class="selv-connect-copy">
+                    Have a question, internship role, or idea? Let’s connect.
                 </p>
 
-                <div class="hero-actions">
-                    <a href="#selv-deck" class="btn-purple-primary" data-jump-slide="1">
-                        Lihat 9 Proyek &rarr;
+                <div class="selv-icon-row">
+                    <a href="mailto:{{ config('portfolio.email') }}" class="selv-circle-icon" aria-label="Email">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                            <path d="M3 7.5 12 13l9-5.5"/>
+                        </svg>
                     </a>
-                    <a href="#selv-deck" class="btn-glass" data-jump-slide="0">
-                        Tentang &amp; Organisasi
+                    <a href="{{ config('portfolio.socials.github') }}" target="_blank" rel="noopener noreferrer" class="selv-circle-icon" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8m12 5.3v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.2-1.5 6.2-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C5.7 1.6 4.6 2 4.6 2a4.8 4.8 0 0 0-.1 3.5 5.1 5.1 0 0 0-1.4 3.6c0 5.1 3.2 6.3 6.2 6.6a3 3 0 0 0-.9 2.3v3.5"/>
+                        </svg>
+                    </a>
+                    <a href="{{ config('portfolio.socials.linkedin') }}" target="_blank" rel="noopener noreferrer" class="selv-circle-icon" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="3" width="18" height="18" rx="4"/>
+                            <path d="M8 11v5M8 8v.01M12 16v-5m0 2c0-1.5 1-2.2 2.2-2.2S16 11.5 16 13v3"/>
+                        </svg>
+                    </a>
+                    <a href="{{ config('portfolio.socials.instagram') }}" target="_blank" rel="noopener noreferrer" class="selv-circle-icon" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/>
+                        </svg>
                     </a>
                 </div>
 
-                <div class="hero-quick-stats">
-                    <div class="stat-bubble">
-                        <strong>9</strong>
-                        <span>Proyek Nyata</span>
-                    </div>
-                    <div class="stat-bubble">
-                        <strong>3.64</strong>
-                        <span>IPK (PENS)</span>
-                    </div>
-                    <div class="stat-bubble">
-                        <strong>5+</strong>
-                        <span>Organisasi &amp; Panitia</span>
-                    </div>
-                </div>
-            </div>
+                <a href="{{ route('contact.show') }}" class="selv-btn-glass">Send Message</a>
+            </article>
 
-            {{-- Kartu ID Lanyard Interaktif --}}
-            <div class="lanyard-stage" aria-label="Kartu ID Lanyard Interaktif">
-                <div class="lanyard-anchor">
-                    <div class="lanyard-strap">
-                        <span>PENS &middot; INFORMATICS</span>
-                    </div>
-                    <div class="lanyard-clip"></div>
-
-                    <div class="lanyard-card" id="lanyardCard" tabindex="0">
-                        <div class="lanyard-card-glow"></div>
-                        <div class="lanyard-slot"></div>
-
-                        <div class="lanyard-card-header">
-                            <span class="lanyard-badge">ID-2026</span>
-                            <span class="lanyard-role-tag">DEV &amp; UI/UX</span>
-                        </div>
-
-                        <div class="lanyard-photo-wrap">
-                            <img src="{{ asset('images/avatar-lanyard.jpg') }}" alt="Foto Nabila Tajdida" class="lanyard-photo">
-                        </div>
-
-                        <div class="lanyard-identity">
-                            <h2>NABILA TAJDIDA</h2>
-                            <p>Fullstack Web &amp; UI/UX Designer</p>
-                        </div>
-
-                        <div class="lanyard-meta">
-                            <span>Surabaya, ID</span>
-                            <span>@archtka</span>
-                        </div>
-
-                        <p class="lanyard-hint">Geser / tarik kartu &bull; Interactive Badge</p>
-                    </div>
-                </div>
-            </div>
         </div>
 
-        <a href="#selv-deck" class="scroll-cue" aria-label="Gulir ke bagian konten utama">
-            <span>Geser ke konten</span>
-            <span class="scroll-arrow">&darr;</span>
-        </a>
+        {{-- Icon-Only Horizontal Floating Glass Bottom Dock (Exact Selv Style, Horizontal) --}}
+        <nav class="selv-icon-dock" aria-label="Navigate cards">
+            <button type="button" class="icon-dock-btn active" data-card-target="0" aria-label="About">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <circle cx="12" cy="8" r="3.8"/>
+                    <path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-dock-btn" data-card-target="1" aria-label="Projects">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/>
+                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/>
+                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/>
+                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-dock-btn" data-card-target="2" aria-label="Experience">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M12 3.5 20 8l-8 4.5L4 8l8-4.5Z"/>
+                    <path d="m4 12.5 8 4.5 8-4.5M4 16.5 12 21l8-4.5"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-dock-btn" data-card-target="3" aria-label="Contact">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                    <path d="m3.5 7.5 8.5 5.5 8.5-5.5"/>
+                </svg>
+            </button>
+        </nav>
     </section>
 
-    {{-- ============================================================
-         BAGIAN 2: AREA TENGAH GAYA SELV (Geser Kiri-Kanan + Tombol Bawah)
-         ============================================================ --}}
-    <section id="selv-deck" class="selv-section">
-        <div class="selv-shell">
-            <div class="selv-top-bar">
-                <div class="selv-indicator-text">
-                    <span class="selv-step-pill" id="activeSlideLabel">01 / Tentang &amp; Pendidikan</span>
-                </div>
-                <div class="selv-swipe-hint">
-                    <span>Geser kanan–kiri atau klik tombol di bawah</span>
+    {{-- =====================================================================
+         SECTION 3: NURIA HERO-STYLE CLOSING (Ultra-Minimal + Captionless Floating Logos)
+         ===================================================================== --}}
+    <footer id="nuria-closing" class="nuria-closing">
+        <div class="nuria-stage">
+            {{-- 6 Clean Captionless Floating SVG Tech Stickers (Nuria HoverBump Physics) --}}
+            <div class="nuria-stickers-field" aria-hidden="true">
+                <button type="button" class="nuria-sticker st-1" data-bump-phase="0.2" data-bump-rot="-8" tabindex="-1" title="Laravel">
+                    <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                        <path d="M8 15.5 16.5 11l8.5 4.5v10l8.5 4.5 6.5-3.5v8.5l-15 8-17-9.2V15.5Z" stroke="#ff5e57" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M8 15.5 16.5 20l8.5-4.5M16.5 20v14.8M25 25.5l-8.5 4.5M33.5 30v8.5M25 25.5 33.5 21l6.5 3.5-6.5 3.5" stroke="#ff5e57" stroke-width="2.2" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="nuria-sticker st-2" data-bump-phase="1.4" data-bump-rot="7" tabindex="-1" title="React">
+                    <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                        <circle cx="24" cy="24" r="3.2" fill="#61dafb"/>
+                        <ellipse cx="24" cy="24" rx="15.5" ry="6" stroke="#61dafb" stroke-width="2"/>
+                        <ellipse cx="24" cy="24" rx="15.5" ry="6" stroke="#61dafb" stroke-width="2" transform="rotate(60 24 24)"/>
+                        <ellipse cx="24" cy="24" rx="15.5" ry="6" stroke="#61dafb" stroke-width="2" transform="rotate(120 24 24)"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="nuria-sticker st-3" data-bump-phase="2.4" data-bump-rot="9" tabindex="-1" title="Figma">
+                    <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+                        <path d="M18 10h6v9h-6a4.5 4.5 0 1 1 0-9Z" fill="#f24e1e"/>
+                        <path d="M24 10h6a4.5 4.5 0 1 1 0 9h-6v-9Z" fill="#ff7262"/>
+                        <path d="M18 19h6v9h-6a4.5 4.5 0 1 1 0-9Z" fill="#a259ff"/>
+                        <circle cx="28.5" cy="23.5" r="4.5" fill="#1abcfe"/>
+                        <path d="M18 28h6v4.5a4.5 4.5 0 1 1-4.5-4.5H18Z" fill="#0acf83"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="nuria-sticker st-4" data-bump-phase="3.5" data-bump-rot="-9" tabindex="-1" title="Next.js">
+                    <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                        <circle cx="24" cy="24" r="15.5" stroke="#f5f3ff" stroke-width="2.1"/>
+                        <path d="M17.5 31V17l15.5 18.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M30.5 17v9.5" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="nuria-sticker st-5" data-bump-phase="4.2" data-bump-rot="-6" tabindex="-1" title="TypeScript">
+                    <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+                        <rect x="8" y="8" width="32" height="32" rx="7" fill="#3178c6"/>
+                        <path d="M14 22h11M19.5 22v12" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M33.5 24.5c-.7-1.6-2.1-2.3-3.7-2.3-2 0-3.3 1-3.3 2.5 0 1.6 1.2 2.2 3.3 2.7 2.4.6 4.1 1.4 4.1 3.5 0 2.1-1.7 3.4-4.3 3.4-2.1 0-3.8-.9-4.5-2.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="nuria-sticker st-6" data-bump-phase="5.1" data-bump-rot="8" tabindex="-1" title="Flutter">
+                    <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+                        <path d="M26 8 11 23l4.8 4.8L35.6 8H26Z" fill="#54c5f8"/>
+                        <path d="M26 22.5 18.2 30.3 23 35.1 35.6 22.5H26Z" fill="#54c5f8"/>
+                        <path d="M23 35.1 26 38h9.6l-7.8-7.7L23 35.1Z" fill="#01579b"/>
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Centered Minimal Nuria Typography --}}
+            <div class="nuria-center-copy">
+                <h2 class="nuria-display-heading reveal-blur">
+                    <span class="nuria-raleway">LET'S WORK</span>
+                    <span class="nuria-serif">together</span>
+                </h2>
+
+                <div class="nuria-minimal-links reveal-blur">
+                    <a href="{{ config('portfolio.socials.github') }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ config('portfolio.socials.linkedin') }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ config('portfolio.socials.instagram') }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ route('contact.show') }}">Contact</a>
                 </div>
             </div>
 
-            {{-- Notifikasi Form Kontak jika baru dikirim --}}
-            @if (session('contact_success'))
-                <div class="toast-banner toast-success" role="status">
-                    <span>{{ session('contact_success') }}</span>
-                </div>
-            @endif
-            @if ($errors->any())
-                <div class="toast-banner toast-error" role="alert">
-                    <span>Mohon periksa kembali isian formulir kontak Anda.</span>
-                </div>
-            @endif
-
-            {{-- Track Horizontal (Kiri-Kanan) --}}
-            <div class="selv-track" id="selvTrack">
-                {{-- SLIDE 1: TENTANG & PENDIDIKAN --}}
-                <div class="selv-slide" data-slide-index="0" data-slide-name="01 / Tentang & Pendidikan">
-                    <div class="about-grid">
-                        <div class="selv-bubble about-photo-card">
-                            <img src="{{ asset('images/avatar-formal.jpg') }}" alt="Foto Formal Nabila Tajdida" class="about-formal-photo">
-                            <div class="about-contact-chips">
-                                <a href="mailto:nblatajdida@gmail.com" class="chip-link">nblatajdida@gmail.com</a>
-                                <span class="chip-link">0812-9095-4715</span>
-                                <span class="chip-link">Rungkut, Surabaya</span>
-                            </div>
-                        </div>
-
-                        <div class="about-content-col">
-                            <div class="selv-bubble">
-                                <span class="bubble-eyebrow">Tentang Saya</span>
-                                <h2 class="bubble-heading">Membangun Web Modern &amp; Pengalaman Pengguna yang Terstruktur</h2>
-                                <p class="bubble-text">
-                                    Saya Nabila Tajdida, mahasiswa D4 Teknik Informatika Politeknik Elektronika Negeri Surabaya (PENS)
-                                    dengan minat pada Web Engineering, Artificial Intelligence (AI), dan UI/UX Design.
-                                    Terbiasa merancang wireframe, prototype interaktif, dan user flow di Figma lalu
-                                    mengimplementasikannya menjadi produk digital nyata (Laravel, React, Next.js, Flutter)
-                                    dalam tim berbasis Agile.
-                                </p>
-                            </div>
-
-                            <div class="edu-grid">
-                                <div class="selv-bubble">
-                                    <span class="bubble-eyebrow">Pendidikan Tinggi</span>
-                                    <h3 class="bubble-subheading">Politeknik Elektronika Negeri Surabaya (PENS)</h3>
-                                    <p class="bubble-muted">Diploma IV (D4) Teknik Informatika &middot; Agu 2024 – Sekarang</p>
-                                    <span class="purple-pill">IPK: 3.64 / 4.00</span>
-                                </div>
-
-                                <div class="selv-bubble">
-                                    <span class="bubble-eyebrow">Pendidikan Menengah</span>
-                                    <h3 class="bubble-subheading">SMAIT Al-Uswah Surabaya</h3>
-                                    <p class="bubble-muted">Jurusan IPA (MIPA) &middot; 2021 – 2023</p>
-                                    <span class="purple-pill">Matematika &amp; IPA</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- SLIDE 2: PROYEK --}}
-                <div class="selv-slide" data-slide-index="1" data-slide-name="02 / Proyek ({{ $projects->count() }})">
-                    <div class="projects-header">
-                        <div>
-                            <span class="bubble-eyebrow">Karya Pilihan</span>
-                            <h2 class="bubble-heading">Semua Proyek Saya</h2>
-                        </div>
-
-                        <div class="project-filters" role="tablist" aria-label="Filter kategori proyek">
-                            <button type="button" class="filter-pill active" data-filter="ALL">Semua ({{ $projects->count() }})</button>
-                            @foreach ($categories as $category)
-                                <button type="button" class="filter-pill" data-filter="{{ $category }}">{{ $category }}</button>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div class="projects-grid">
-                        @foreach ($projects as $project)
-                            <article class="selv-bubble project-card" data-category="{{ $project->category }}">
-                                <div class="project-card-top">
-                                    <span class="purple-pill">{{ $project->category }}</span>
-                                    @if ($project->period)
-                                        <span class="project-period">{{ $project->period }}</span>
-                                    @endif
-                                </div>
-
-                                <h3 class="project-title">{{ $project->title }}</h3>
-                                <p class="project-role">{{ $project->role }}</p>
-                                <p class="project-summary">{{ $project->summary }}</p>
-
-                                <div class="tech-tags">
-                                    @foreach (array_slice($project->tech_stack ?? [], 0, 4) as $tech)
-                                        <span class="tech-tag">{{ $tech }}</span>
-                                    @endforeach
-                                </div>
-
-                                <div class="project-card-actions">
-                                    <a href="{{ route('projects.show', $project->slug) }}" class="btn-card-detail">
-                                        Lihat Detail &rarr;
-                                    </a>
-                                    @if ($project->github_url)
-                                        <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="btn-card-github">
-                                            GitHub &nearr;
-                                        </a>
-                                    @endif
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- SLIDE 3: PENGALAMAN ORGANISASI & KEPANITIAAN --}}
-                <div class="selv-slide" data-slide-index="2" data-slide-name="03 / Organisasi & Kepanitiaan">
-                    <div class="exp-header">
-                        <span class="bubble-eyebrow">Kepemimpinan &amp; Kolaborasi</span>
-                        <h2 class="bubble-heading">Pengalaman Organisasi &amp; Kepanitiaan</h2>
-                    </div>
-
-                    <div class="exp-grid">
-                        @foreach ($experiences as $exp)
-                            <article class="selv-bubble exp-card">
-                                <div class="exp-card-top">
-                                    <span class="purple-pill">
-                                        {{ $exp->type === 'organization' ? 'Organisasi' : 'Kepanitiaan' }}
-                                    </span>
-                                    <span class="project-period">{{ $exp->period }}</span>
-                                </div>
-                                <h3 class="project-title">{{ $exp->organization }}</h3>
-                                <p class="project-role">{{ $exp->title }}</p>
-                                <p class="project-summary">{{ $exp->description }}</p>
-
-                                @if (!empty($exp->highlights))
-                                    <ul class="exp-list">
-                                        @foreach ($exp->highlights as $point)
-                                            <li>{{ $point }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-
-                {{-- SLIDE 4: KEAHLIAN & KONTAK --}}
-                <div class="selv-slide" data-slide-index="3" data-slide-name="04 / Keahlian & Kontak">
-                    <div class="skills-contact-grid">
-                        <div class="selv-bubble">
-                            <span class="bubble-eyebrow">Keahlian Teknis</span>
-                            <h2 class="bubble-heading">Stack &amp; Tools</h2>
-
-                            <div class="skill-group">
-                                <h3>Backend &amp; Database</h3>
-                                <div class="tech-tags">
-                                    @foreach (['PHP', 'Laravel 11', 'MySQL', 'PostgreSQL', 'RESTful API', 'Laravel Sanctum', 'Prisma ORM', 'ASP.NET Core', 'FastAPI', 'SQLite'] as $skill)
-                                        <span class="tech-tag tech-tag-purple">{{ $skill }}</span>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <div class="skill-group">
-                                <h3>Frontend &amp; Mobile</h3>
-                                <div class="tech-tags">
-                                    @foreach (['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'React.js', 'Next.js', 'Vite', 'Flutter', 'Dart'] as $skill)
-                                        <span class="tech-tag tech-tag-purple">{{ $skill }}</span>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <div class="skill-group">
-                                <h3>UI/UX, Testing &amp; Workflow</h3>
-                                <div class="tech-tags">
-                                    @foreach (['Figma', 'Canva', 'CapCut', 'Git & GitHub', 'PHPUnit', 'Playwright E2E', 'GitHub Actions CI', 'Agile Scrum'] as $skill)
-                                        <span class="tech-tag tech-tag-purple">{{ $skill }}</span>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="selv-bubble">
-                            <span class="bubble-eyebrow">Hubungi Saya</span>
-                            <h2 class="bubble-heading">Kirim Pesan Langsung</h2>
-                            <p class="bubble-muted" style="margin-bottom: 1rem;">
-                                Pesan tersimpan ke database aplikasi ini. Anda juga dapat menghubungi lewat Email atau LinkedIn.
-                            </p>
-
-                            <form action="{{ route('contact.store') }}" method="POST" class="contact-form">
-                                @csrf
-                                <div class="form-row">
-                                    <label for="contact-name">Nama</label>
-                                    <input id="contact-name" type="text" name="name" value="{{ old('name') }}" placeholder="Nama Anda / Perusahaan" required>
-                                    @error('name')<small class="field-err">{{ $message }}</small>@enderror
-                                </div>
-
-                                <div class="form-row">
-                                    <label for="contact-email">Email</label>
-                                    <input id="contact-email" type="email" name="email" value="{{ old('email') }}" placeholder="hrd@perusahaan.com" required>
-                                    @error('email')<small class="field-err">{{ $message }}</small>@enderror
-                                </div>
-
-                                <div class="form-row">
-                                    <label for="contact-subject">Subjek</label>
-                                    <input id="contact-subject" type="text" name="subject" value="{{ old('subject') }}" placeholder="Undangan Interview Magang" required>
-                                    @error('subject')<small class="field-err">{{ $message }}</small>@enderror
-                                </div>
-
-                                <div class="form-row">
-                                    <label for="contact-message">Pesan</label>
-                                    <textarea id="contact-message" name="message" rows="3" placeholder="Tulis pesan Anda..." required>{{ old('message') }}</textarea>
-                                    @error('message')<small class="field-err">{{ $message }}</small>@enderror
-                                </div>
-
-                                <button type="submit" class="btn-purple-primary" style="width: 100%;">
-                                    Kirim Pesan &rarr;
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+            <div class="nuria-bottom-bar">
+                <span>&copy; {{ date('Y') }} {{ config('portfolio.name') }}</span>
+                <a href="#hero" class="nuria-back-top">Top &uarr;</a>
             </div>
-
-            {{-- TOMBOL NAVIGASI BAWAH (Gaya Selv Dock untuk geser kiri-kanan) --}}
-            <div class="selv-bottom-dock" role="navigation" aria-label="Navigasi slide portofolio">
-                <button type="button" class="dock-arrow" id="prevSlideBtn" aria-label="Bagian sebelumnya">&larr;</button>
-
-                <div class="dock-tabs">
-                    <button type="button" class="dock-tab active" data-slide-target="0">Tentang</button>
-                    <button type="button" class="dock-tab" data-slide-target="1">Proyek</button>
-                    <button type="button" class="dock-tab" data-slide-target="2">Organisasi</button>
-                    <button type="button" class="dock-tab" data-slide-target="3">Keahlian &amp; Kontak</button>
-                </div>
-
-                <button type="button" class="dock-arrow" id="nextSlideBtn" aria-label="Bagian berikutnya">&rarr;</button>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============================================================
-         BAGIAN 3: FOOTER GAYA NURIA (Logo Terbang + Sosmed, tidak geser)
-         ============================================================ --}}
-    <footer class="nuria-footer" id="nuriaFooter">
-        <div class="nuria-glow" aria-hidden="true"></div>
-
-        {{-- Logo-logo Tech & Sosmed Terbang (Cursor-Reactive Floating Badges) --}}
-        <div class="floating-logos-field" aria-hidden="true">
-            <span class="floating-badge fb-1" data-depth="18">Laravel</span>
-            <span class="floating-badge fb-2" data-depth="-24">PHP 8.3</span>
-            <span class="floating-badge fb-3" data-depth="26">React</span>
-            <span class="floating-badge fb-4" data-depth="-16">Next.js</span>
-            <span class="floating-badge fb-5" data-depth="20">TypeScript</span>
-            <span class="floating-badge fb-6" data-depth="-22">MySQL</span>
-            <span class="floating-badge fb-7" data-depth="15">Figma</span>
-            <span class="floating-badge fb-8" data-depth="-20">Flutter</span>
-            <span class="floating-badge fb-9" data-depth="24">Playwright</span>
-            <span class="floating-badge fb-10" data-depth="-14">Git</span>
-        </div>
-
-        <div class="nuria-content">
-            <span class="purple-pill">Mari Berkolaborasi</span>
-            <h2 class="nuria-title">Siap Berkontribusi di Tim Engineering &amp; Desain Anda</h2>
-            <p class="nuria-sub">
-                Terhubung langsung melalui media sosial atau kunjungi repositori GitHub saya.
-            </p>
-
-            <div class="social-dock">
-                <a href="https://github.com/archtka" target="_blank" rel="noopener noreferrer" class="social-pill">
-                    <span>GitHub</span>
-                    <small>@archtka</small>
-                </a>
-                <a href="https://www.linkedin.com/in/nabila-tajdida" target="_blank" rel="noopener noreferrer" class="social-pill">
-                    <span>LinkedIn</span>
-                    <small>nabila-tajdida</small>
-                </a>
-                <a href="https://www.instagram.com/nblatjdd" target="_blank" rel="noopener noreferrer" class="social-pill">
-                    <span>Instagram</span>
-                    <small>@nblatjdd</small>
-                </a>
-                <a href="mailto:nblatajdida@gmail.com" class="social-pill">
-                    <span>Email</span>
-                    <small>nblatajdida@gmail.com</small>
-                </a>
-            </div>
-
-            <p class="footer-copy">
-                &copy; {{ date('Y') }} Nabila Tajdida &middot; Dibangun dengan Laravel 13 &amp; MySQL/SQLite.
-            </p>
         </div>
     </footer>
 @endsection

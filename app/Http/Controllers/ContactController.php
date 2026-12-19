@@ -11,7 +11,7 @@ class ContactController extends Controller
     {
         ContactMessage::create($request->validated());
 
-        return redirect('/#selv-deck')
-            ->with('contact_success', 'Terima kasih! Pesan Anda telah tersimpan dan akan segera saya balas.');
+        return redirect()->route('contact.show')
+            ->with('contact_success', 'Message sent. I will get back to you soon.');
     }
 }

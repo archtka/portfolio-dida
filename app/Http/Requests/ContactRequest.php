@@ -24,12 +24,12 @@ class ContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Nama wajib diisi.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'subject.required' => 'Subjek pesan wajib diisi.',
-            'message.required' => 'Pesan wajib diisi.',
-            'message.min' => 'Pesan minimal 10 karakter.',
+            'name.required' => 'Please enter your name.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please provide a valid email address.',
+            'subject.required' => 'Please enter a subject.',
+            'message.required' => 'Please write a message.',
+            'message.min' => 'Your message should be at least 10 characters long.',
         ];
     }
 }
