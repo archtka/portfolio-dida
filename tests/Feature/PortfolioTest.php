@@ -66,6 +66,9 @@ class PortfolioTest extends TestCase
             ->assertSee('3-person team')
             ->assertSee('Fullstack Next.js Developer');
 
+        $this->get('/projects/uts-portal-pens')
+            ->assertNotFound();
+
         $this->get('/projects/does-not-exist')
             ->assertNotFound();
     }

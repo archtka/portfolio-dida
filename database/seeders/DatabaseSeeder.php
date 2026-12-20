@@ -170,24 +170,9 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => false,
                 'sort_order' => 8,
             ],
-            [
-                'title' => 'PENS Campus Portal — Bootstrap UI',
-                'slug' => 'uts-portal-pens',
-                'category' => 'Web Fundamentals',
-                'role' => 'Web Designer & Frontend',
-                'period' => '2024',
-                'summary' => 'Responsive campus information portal prototype for PENS built with semantic HTML5 and the Bootstrap 5 grid system.',
-                'description' => 'Midterm Web Design Workshop project designing a responsive academic portal prototype for Politeknik Elektronika Negeri Surabaya (PENS), featuring structured navigation, announcement banners, and a responsive Bootstrap 5 grid layout.',
-                'tech_stack' => ['HTML5', 'CSS3', 'Bootstrap 5'],
-                'highlights' => [
-                    'Implemented responsive Bootstrap 5 grid templates and semantic navigation patterns.',
-                ],
-                'github_url' => null,
-                'demo_url' => null,
-                'is_featured' => false,
-                'sort_order' => 9,
-            ],
         ];
+
+        Project::whereNotIn('slug', array_column($projects, 'slug'))->delete();
 
         foreach ($projects as $project) {
             Project::updateOrCreate(['slug' => $project['slug']], $project);
