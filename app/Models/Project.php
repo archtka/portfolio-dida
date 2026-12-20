@@ -18,6 +18,7 @@ class Project extends Model
         'highlights',
         'github_url',
         'demo_url',
+        'app_url',
         'is_featured',
         'sort_order',
     ];

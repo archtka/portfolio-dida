@@ -47,6 +47,25 @@ class PortfolioTest extends TestCase
             ->assertSee('App Pegawai (HRIS &amp; RESTful API)', false)
             ->assertSee('Laravel Sanctum');
 
+        $this->get('/projects/dayoff-pdbl')
+            ->assertOk()
+            ->assertSee('https://github.com/pens-pbl/dayoff-landing-page')
+            ->assertSee('https://dayoff.southeastasia.cloudapp.azure.com/')
+            ->assertSee('play.google.com/store/apps/details?id=ac.id.pens.it.labs.dayoff');
+
+        $this->get('/projects/ajakmain-inlife')
+            ->assertOk()
+            ->assertSee('https://inlife-evoting.vercel.app/');
+
+        $this->get('/projects/autoscore')
+            ->assertOk()
+            ->assertSee('Frontend Developer');
+
+        $this->get('/projects/technova')
+            ->assertOk()
+            ->assertSee('3-person team')
+            ->assertSee('Fullstack Next.js Developer');
+
         $this->get('/projects/does-not-exist')
             ->assertNotFound();
     }

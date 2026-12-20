@@ -43,14 +43,19 @@
                 </div>
 
                 <div class="detail-actions">
-                    @if ($project->github_url)
-                        <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="selv-btn-accent">
-                            GitHub &nearr;
+                    @if ($project->demo_url)
+                        <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="selv-btn-accent">
+                            {{ $project->app_url ? 'Landing Page' : 'Live Demo' }} &nearr;
                         </a>
                     @endif
-                    @if ($project->demo_url)
-                        <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="selv-btn-glass">
-                            Live Demo &nearr;
+                    @if ($project->app_url)
+                        <a href="{{ $project->app_url }}" target="_blank" rel="noopener noreferrer" class="selv-btn-glass">
+                            Google Play App &nearr;
+                        </a>
+                    @endif
+                    @if ($project->github_url)
+                        <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="{{ $project->demo_url ? 'selv-btn-glass' : 'selv-btn-accent' }}">
+                            GitHub &nearr;
                         </a>
                     @endif
                 </div>
